@@ -9,7 +9,7 @@ const copy = {
   ar: {
     dir:"rtl", language:"العربية", navHome:"الرئيسية", navHow:"كيف يعمل", navCrops:"المحاصيل", navGuide:"الدليل",
     eyebrow:"دليل صحة النبات الرقمي", title:"شوف العلامات. اعرف الخطوة التالية.", subtitle:"ارفع صورة للنبات، وسنحدد المحصول ونقرأ العلامات المرئية ثم نطابقها مع قاعدة أمراض موثقة.",
-    cta:"اختر صورة نبات", secondary:"كيف يعمل؟", supported:"40 محصولاً مدعوماً", languages:"3 لغات", sources:"مصادر موثوقة",
+    cta:"اختر صورة نبات", secondary:"كيف يعمل؟", supported:"18 محصولاً مدعوماً", languages:"3 لغات", sources:"مصادر موثوقة",
     specimen:"عينة نباتية", photoHint:"صورة ورقة أو ثمرة واضحة", accepted:"JPEG · PNG · WEBP · حتى 7 MB", drop:"اسحب الصورة هنا أو اخترها من جهازك", replace:"استبدل الصورة", analyze:"حلّل الصورة",
     preparing:"نجهّز الصورة…", analyzing:"نحلل العلامات…", result:"مذكرة الحقل", fieldNote:"FIELD NOTE", identified:"المحصول المحدد", confidence:"الثقة", evidence:"الدليل المرئي", possible:"المرض المحتمل",
     visible:"العلامات المرئية", supports:"ما الذي يدعم هذه النتيجة؟", field:"ما الذي تفحصه في الحقل؟", next:"ماذا تفعل الآن؟", safety:"السلامة أولاً", source:"المصدر", sourceSpecific:"مرجع خاص بهذا السجل", sourceGroup:"مرجع لمجموعة المحصول",
@@ -24,7 +24,7 @@ const copy = {
   fr: {
     dir:"ltr", language:"Français", navHome:"Accueil", navHow:"Comment ça marche", navCrops:"Cultures", navGuide:"Guide",
     eyebrow:"Guide numérique de santé végétale", title:"Voir les signes. Savoir quoi faire ensuite.", subtitle:"Importez une photo de la plante. Nous identifions la culture, lisons les signes visibles et les rapprochons d’une base documentée.",
-    cta:"Choisir une photo", secondary:"Comment ça marche ?", supported:"40 cultures prises en charge", languages:"3 langues", sources:"Sources fiables",
+    cta:"Choisir une photo", secondary:"Comment ça marche ?", supported:"18 cultures prises en charge", languages:"3 langues", sources:"Sources fiables",
     specimen:"Spécimen végétal", photoHint:"Photo nette d’une feuille ou d’un fruit", accepted:"JPEG · PNG · WEBP · jusqu’à 7 Mo", drop:"Glissez la photo ici ou choisissez-la", replace:"Remplacer la photo", analyze:"Analyser la photo",
     preparing:"Préparation…", analyzing:"Lecture des signes…", result:"Note de terrain", fieldNote:"FIELD NOTE", identified:"Culture identifiée", confidence:"Confiance", evidence:"Élément visible", possible:"Maladie possible",
     visible:"Signes visibles", supports:"Qu’est-ce qui soutient ce résultat ?", field:"Que vérifier au champ ?", next:"Que faire maintenant ?", safety:"Sécurité d’abord", source:"Source", sourceSpecific:"Référence propre à cette fiche", sourceGroup:"Référence du groupe de cultures",
@@ -39,7 +39,7 @@ const copy = {
   en: {
     dir:"ltr", language:"English", navHome:"Home", navHow:"How it works", navCrops:"Crops", navGuide:"Guide",
     eyebrow:"Digital plant health field guide", title:"See the signs. Know the next step.", subtitle:"Upload a plant photo. We identify the crop, read visible signs, then compare them with a documented disease knowledge base.",
-    cta:"Choose a plant photo", secondary:"How it works", supported:"40 supported crops", languages:"3 languages", sources:"Trusted sources",
+    cta:"Choose a plant photo", secondary:"How it works", supported:"18 supported crops", languages:"3 languages", sources:"Trusted sources",
     specimen:"Plant specimen", photoHint:"A clear leaf or fruit photo", accepted:"JPEG · PNG · WEBP · up to 7 MB", drop:"Drop a photo here or choose one from your device", replace:"Replace photo", analyze:"Analyse photo",
     preparing:"Preparing…", analyzing:"Reading visible signs…", result:"Field note", fieldNote:"FIELD NOTE", identified:"Identified crop", confidence:"Confidence", evidence:"Visible evidence", possible:"Possible disease",
     visible:"Visible signs", supports:"What supports this result?", field:"What to check in the field?", next:"What to do now?", safety:"Safety first", source:"Source", sourceSpecific:"Record-specific reference", sourceGroup:"Crop-group reference",
@@ -149,7 +149,7 @@ export default function App() {
           <h1>{text.title}</h1>
           <p className="hero-lead">{text.subtitle}</p>
           <div className="hero-actions"><button className="btn btn-primary" onClick={()=>document.getElementById("photo-input")?.click()}>{text.cta}<ArrowRight size={18}/></button><a className="btn btn-ghost" href="#how">{text.secondary}<ArrowUpRight size={17}/></a></div>
-          <div className="hero-stats"><span><Leaf size={19}/><b>40</b>{text.supported}</span><span><Globe2 size={19}/><b>3</b>{text.languages}</span><span><ShieldCheck size={19}/><b>100%</b>{text.sources}</span></div>
+          <div className="hero-stats"><span><Leaf size={19}/><b>18</b>{text.supported}</span><span><Globe2 size={19}/><b>3</b>{text.languages}</span><span><ShieldCheck size={19}/><b>100%</b>{text.sources}</span></div>
         </div>
         <div className="hero-visual">
           <div className="hero-photo"><img src="/assets/cropguide-specimen.jpg" alt="Plant leaf specimen with visible symptoms"/><div className="focus-box"/><div className="focus-ring"><span>VISIBLE SIGNS</span></div><div className="photo-caption"><span>{text.specimen}</span><b>01 / 04</b></div></div>

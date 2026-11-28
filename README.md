@@ -33,7 +33,7 @@
 
 1. **Find the plant** — the app uses Plant.id to find the plant name. It checks 10 answers and says "I don't know" if it is not sure.
 2. **Read the signs** — an AI looks at the photo and picks signs from a small list (like `yellow_halo` or `leaf_spot`). It does not guess the disease directly.
-3. **Compare the evidence** — the app searches a disease-record knowledge base and shows the best matches (see Coverage below: most records are template-generated, not individually verified). If the signs are not clear enough, it shows no answer. **No answer is better than a wrong answer.**
+3. **Compare the evidence** — the app searches a disease-record knowledge base and shows the best matches (see Coverage below: 18 crops, 184 source-verified records). If the signs are not clear enough, it shows no answer. **No answer is better than a wrong answer.**
 
 ## Example
 

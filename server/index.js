@@ -61,7 +61,7 @@ app.post("/api/analyze", async (req, res) => {
         detectedPlant: plant.candidate,
         cropCandidates: plant.cropCandidates,
         message: plant.status === "unsupported"
-          ? "This image could not be matched to one of the 40 supported crops."
+          ? "This image could not be matched to one of the 18 supported crops."
           : "Crop identification is not clear enough to safely rank diseases.",
       });
     }
