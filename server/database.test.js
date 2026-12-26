@@ -155,12 +155,10 @@ describe("disease matcher", () => {
       id: "tomato_early_blight",
       symptoms_json: JSON.stringify(["dark_brown_spot", "concentric_ring", "yellow_halo", "older_leaf_spot", "sunken_fruit_lesion"]),
     };
-    const alternatives = [
-      { ...oliveDisease, id: "tomato_bacterial_leaf_spot", symptoms_json: JSON.stringify(["dark_brown_spot", "yellow_halo", "water_soaked_lesion"]) },
-      { ...oliveDisease, id: "tomato_septoria_leaf_spot", symptoms_json: JSON.stringify(["dark_brown_spot", "yellow_halo", "small_leaf_spot"]) },
-      { ...oliveDisease, id: "tomato_target_spot", symptoms_json: JSON.stringify(["dark_brown_spot", "yellow_halo", "target_spot"]) },
-    ];
-    const candidates = rankDiseaseRecords([earlyBlight, ...alternatives], {
+    // Ranked alone: this test is about the generic-evidence cap, not order.
+    // (Against records matching 2 of 3 expected symptoms, F1 ranking puts
+    // those ahead of early blight matching only 2 of its 5.)
+    const candidates = rankDiseaseRecords([earlyBlight], {
       symptoms: ["dark_brown_spot", "yellow_halo"], symptomConfidence: 0.98, cropConfidence: 0.98,
     });
     const candidate = candidates.find(result => result.id === "tomato_early_blight");

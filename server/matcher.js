@@ -148,6 +148,7 @@ export function rankDiseaseRecords(records, { symptoms = [], symptomConfidence =
   const visualConfidence = clamp(Number(symptomConfidence) || 0);
   const cropSupport = clamp(Number(cropConfidence) || 0);
   const visualTokenSets = records.map(visualTokensForRecord);
+  const observedEvidenceUnitCount = evidenceUnitsForTokens(safeSymptoms).length;
 
   return records.map((row, candidateIndex) => {
     const expectedVisualSymptoms = filterImageExtractableTokens(decodeSymptoms(row.symptoms_json));
@@ -176,6 +177,23 @@ export function rankDiseaseRecords(records, { symptoms = [], symptomConfidence =
 
     const rawScore = 100 * ((0.35 * visualConfidence) + (0.25 * coverage) + (0.15 * diagnosticDiscrimination) + (0.15 * cropSupport) + (0.10 * evidenceSufficiency));
     const evidenceScore = Math.round(clamp(rawScore - differentialPenalty + differentialSupportBonus, 0, scoreCeiling));
+    // Ranking is separate from the displayed evidence score. The score's
+    // safety ceilings intentionally compress it (many candidates share a
+    // cap), which made capped-score order a poor ranker in the synthetic
+    // evaluation (docs/matcher-evaluation.md): it underperformed plain
+    // Jaccard. Candidates are therefore ordered by an F1 over evidence
+    // units (precision penalises records matching only distractor signs,
+    // coverage is recall), a small discrimination tiebreak, and
+    // differential penalties/bonuses. Ceilings, the gate, and the
+    // displayed score are unchanged. A heavier discrimination weight was
+    // measured worse on synthetic cases across three seeds, so it stays
+    // a tiebreak, not a driver.
+    const precision = matchedEvidenceUnits.length / Math.max(1, observedEvidenceUnitCount);
+    const evidenceF1 = (precision + coverage) > 0 ? (2 * precision * coverage) / (precision + coverage) : 0;
+    const rankingScore = Number((
+      (100 * evidenceF1) + (5 * diagnosticDiscrimination)
+      - differentialPenalty + differentialSupportBonus
+    ).toFixed(3));
     const retrievalSufficient = matchedEvidenceUnits.length >= MIN_MATCHES_FOR_UNCAPPED_SCORE
       && !genericOnlyEvidence
       && discrimination.hasCandidateSpecificEvidence;
@@ -202,6 +220,8 @@ export function rankDiseaseRecords(records, { symptoms = [], symptomConfidence =
         visualConfidence,
         cropSupport,
         coverage: Number(coverage.toFixed(3)),
+        precision: Number(precision.toFixed(3)),
+        rankingScore,
         diagnosticDiscrimination: Number(diagnosticDiscrimination.toFixed(3)),
         differentialSupportBonus,
         scoreCeiling,
@@ -217,5 +237,5 @@ export function rankDiseaseRecords(records, { symptoms = [], symptomConfidence =
       differentials,
       decision: requiresFieldConfirmation ? "field_confirmation_required" : "ranked_evidence",
     };
-  }).filter(Boolean).sort((left, right) => right.evidenceScore - left.evidenceScore || right.evidence.matchCount - left.evidence.matchCount || left.id.localeCompare(right.id)).slice(0, 3);
+  }).filter(Boolean).sort((left, right) => right.evidence.rankingScore - left.evidence.rankingScore || right.evidenceScore - left.evidenceScore || right.evidence.matchCount - left.evidence.matchCount || left.id.localeCompare(right.id)).slice(0, 3);
 }
