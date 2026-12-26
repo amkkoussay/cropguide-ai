@@ -84,7 +84,13 @@ You need three keys to make the photo check work — see `.env.example` (copy it
 - Python (to build the database)
 - Plant.id + Gemini (to read the photo)
 
-Tests: `pnpm test` — they check that the code works. They do not check if the disease answer is always right.
+Tests: `pnpm test` (47 tests) — they check that the code works, including the evaluation harness below. They do not check if the disease answer is always right.
+
+## Evaluation (synthetic)
+
+The matcher is measured, not just tested: `pnpm eval` generates 3,128 **synthetic** cases from the 184 source-backed records (symptoms kept, dropped, or mixed with distractors from the same crop) and ranks them against simple baselines. On those synthetic cases the matcher reaches 80.7% top-1 / 98.2% top-3 (shared-count 79.3% / 97.8%, Jaccard 83.1% / 98.7%, TF-IDF 82.0% / 98.2% — all synthetic). The production abstention gate answers 63.5% of synthetic cases at 82.5% selective top-1; the rest get "no sufficient match" instead of a guess. The evidence score is not a probability: its synthetic calibration error is 0.122, so read it as an evidence scale, never a percentage chance.
+
+These synthetic numbers measure ranking under controlled symptom degradation. They do **not** measure accuracy on real field photos, which remains unmeasured until labelled photos are available with permission. Full protocol, per-condition tables, abstention curve, calibration bins and negative controls: [`docs/matcher-evaluation.md`](docs/matcher-evaluation.md). CI runs the tests, the data checks, and the synthetic evaluation invariants on every push.
 
 ## Important
 

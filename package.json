@@ -18,7 +18,9 @@
     "data:export-ai": "node scripts/export-ai-knowledge.mjs && node scripts/check-ai-exports.mjs",
     "data:check-ai": "node scripts/check-ai-exports.mjs",
     "data:report": "node scripts/report-coverage.mjs",
-    "review:sources": "node scripts/review-sources.mjs"
+    "review:sources": "node scripts/review-sources.mjs",
+    "eval": "node scripts/evaluate-matcher.mjs",
+    "eval:check": "node scripts/evaluate-matcher.mjs --check"
   },
   "dependencies": {
     "express": "^4.21.2",
